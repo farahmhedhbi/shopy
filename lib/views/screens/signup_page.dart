@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:test_app/core/constant/app_color.dart';
 import 'package:test_app/core/functions/validators_filed.dart';
-import 'package:test_app/presentation/widgets/auth_field.dart';
-import 'package:test_app/presentation/widgets/button.dart';
+import 'package:test_app/views/widgets/auth_field.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -29,7 +28,7 @@ class _SignUpPageState extends State<SignUpPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
+        title: const Text(
           'Sign Up',
           style: TextStyle(
             color: AppColor.black,
@@ -42,7 +41,6 @@ class _SignUpPageState extends State<SignUpPage> {
         child: SingleChildScrollView(
           padding: EdgeInsets.only(
             bottom: MediaQuery.of(context).viewInsets.bottom + 20,
-            
           ),
           child: Form(
             key: _formKey,
@@ -70,32 +68,32 @@ class _SignUpPageState extends State<SignUpPage> {
                   validator: ValidatorsFiled.validatePassword,
                   showEyeIcon: true,
                   obscureText: !_passwordVisible,
-                  onEyePressed: (){
+                  onEyePressed: () {
                     setState(() {
-                      _passwordVisible = ! _passwordVisible ;
+                      _passwordVisible = !_passwordVisible;
                     });
                   },
                 ),
                 const SizedBox(height: 30),
-                PrimaryButton(
-                  text: 'Sign Up',
-                  onPressed: () {
-                    if (_formKey.currentState!.validate()) {
-                      // Handle sign up
-                    }
-                  },
-                ),
+                // PrimaryButton(
+                //   text: 'Sign Up',
+                //   onPressed: () {
+                //     if (_formKey.currentState!.validate()) {
+                //       // Handle sign up
+                //     }
+                //   },
+                // ),
                 const SizedBox(height: 40),
-                Row(
+                const Row(
                   children: [
-                    const Expanded(
+                    Expanded(
                       child: Divider(
                         color: Colors.grey,
                         thickness: 1,
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      padding: EdgeInsets.symmetric(horizontal: 8),
                       child: Text(
                         "or sign up with",
                         style: TextStyle(
@@ -104,7 +102,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         ),
                       ),
                     ),
-                    const Expanded(
+                    Expanded(
                       child: Divider(
                         color: Colors.grey,
                         thickness: 1,
@@ -113,18 +111,18 @@ class _SignUpPageState extends State<SignUpPage> {
                   ],
                 ),
                 const SizedBox(height: 30),
-                Wrap(
+                const Wrap(
                   spacing: 16,
                   runSpacing: 16,
                   children: [
-                    SecondaryButton(
-                      urlImage: 'assets/images/logo/google.png',
-                      onPressed: () {},
-                    ),
-                    SecondaryButton(
-                      urlImage: 'assets/images/logo/facebook.png',
-                      onPressed: () {},
-                    ),
+                    // SecondaryButton(
+                    //   urlImage: 'assets/images/logo/google.png',
+                    //   onPressed: () {},
+                    // ),
+                    // SecondaryButton(
+                    //   urlImage: 'assets/images/logo/facebook.png',
+                    //   onPressed: () {},
+                    // ),
                   ],
                 ),
                 const SizedBox(height: 30),

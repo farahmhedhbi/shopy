@@ -1,12 +1,13 @@
 import 'package:get/get.dart';
-import 'package:test_app/core/constant/app_route.dart';
-import 'package:test_app/presentation/pages/signin_page.dart';
-import 'package:test_app/presentation/pages/signup_page.dart';
-import 'package:test_app/splash_screen.dart';
-
+import '../core/constant/app_route.dart';
+import '../views/screens/onboarding/onboarding_screen.dart';
+import '../views/screens/signin_page.dart';
+import '../views/screens/signup_page.dart';
+import '../views/screens/splash/splash_screen.dart';
 
 List<GetPage<dynamic>>? routers = [
-  GetPage(name: AppRoute.home, page: () => const SplashScreen()),
+  GetPage(name: AppRoute.splash, page: () => const SplashScreen()),
+  GetPage(name: AppRoute.onboarding, page: () => const OnboardingScreen()),
   GetPage(name: AppRoute.signUp, page: () => const SignUpPage()),
   GetPage(name: AppRoute.signIn, page: () => const SignInPage()),
 ];

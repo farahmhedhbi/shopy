@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:test_app/core/constant/app_color.dart';
 import 'package:test_app/core/functions/validators_filed.dart';
-import 'package:test_app/presentation/widgets/auth_field.dart';
-import 'package:test_app/presentation/widgets/button.dart';
+import 'package:test_app/views/widgets/auth_field.dart';
 
 class SignInPage extends StatefulWidget {
   const SignInPage({super.key});
@@ -28,7 +27,7 @@ class _SignInPageState extends State<SignInPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
+        title: const Text(
           'Sign In',
           style: TextStyle(
             color: AppColor.black,
@@ -47,8 +46,8 @@ class _SignInPageState extends State<SignInPage> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 40),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 40),
                   child: Text(
                     'Please fill E-mail & password to login your shopy Application account',
                     textAlign: TextAlign.start,
@@ -74,9 +73,9 @@ class _SignInPageState extends State<SignInPage> {
                   validator: ValidatorsFiled.validatePassword,
                   showEyeIcon: true,
                   obscureText: !_passwordVisible,
-                  onEyePressed: (){
+                  onEyePressed: () {
                     setState(() {
-                      _passwordVisible = ! _passwordVisible ;
+                      _passwordVisible = !_passwordVisible;
                     });
                   },
                 ),
@@ -86,17 +85,19 @@ class _SignInPageState extends State<SignInPage> {
                   child: Row(
                     children: [
                       Checkbox(
-                      value: _isChecked,
-                      onChanged: (value) => setState(() => _isChecked = value ?? false),
-                      fillColor: MaterialStateProperty.resolveWith<Color>((Set<MaterialState> states) {
-                        if (states.contains(MaterialState.selected)) {
-                          return Colors.green; 
-                        }
-                        return Colors.white; 
-                      }),
-                    ),
-                    SizedBox(width: 130), 
-                      Text(
+                        value: _isChecked,
+                        onChanged: (value) =>
+                            setState(() => _isChecked = value ?? false),
+                        fillColor: WidgetStateProperty.resolveWith<Color>(
+                            (Set<WidgetState> states) {
+                          if (states.contains(WidgetState.selected)) {
+                            return Colors.green;
+                          }
+                          return Colors.white;
+                        }),
+                      ),
+                      const SizedBox(width: 130),
+                      const Text(
                         "Forgot password?",
                         style: TextStyle(
                           fontSize: 14,
@@ -108,25 +109,25 @@ class _SignInPageState extends State<SignInPage> {
                   ),
                 ),
                 const SizedBox(height: 30),
-                PrimaryButton(
-                  text: 'Sign In',
-                  onPressed: () {
-                    if (_formKey.currentState!.validate()) {
-                      // Handle sign in
-                    }
-                  },
-                ),
+                // PrimaryButton(
+                //   text: 'Sign In',
+                //   onPressed: () {
+                //     if (_formKey.currentState!.validate()) {
+                //       // Handle sign in
+                //     }
+                //   },
+                // ),
                 const SizedBox(height: 40),
-                Row(
+                const Row(
                   children: [
-                    const Expanded(
+                    Expanded(
                       child: Divider(
                         color: Colors.grey,
                         thickness: 1,
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      padding: EdgeInsets.symmetric(horizontal: 8),
                       child: Text(
                         "or sign In with",
                         style: TextStyle(
@@ -135,7 +136,7 @@ class _SignInPageState extends State<SignInPage> {
                         ),
                       ),
                     ),
-                    const Expanded(
+                    Expanded(
                       child: Divider(
                         color: Colors.grey,
                         thickness: 1,
@@ -144,18 +145,18 @@ class _SignInPageState extends State<SignInPage> {
                   ],
                 ),
                 const SizedBox(height: 30),
-                Wrap(
+                const Wrap(
                   spacing: 16,
                   runSpacing: 16,
                   children: [
-                    SecondaryButton(
-                      urlImage: 'assets/images/logo/google.png',
-                      onPressed: () {},
-                    ),
-                    SecondaryButton(
-                      urlImage: 'assets/images/logo/facebook.png',
-                      onPressed: () {},
-                    ),
+                    // SecondaryButton(
+                    //   urlImage: 'assets/images/logo/google.png',
+                    //   onPressed: () {},
+                    // ),
+                    // SecondaryButton(
+                    //   urlImage: 'assets/images/logo/facebook.png',
+                    //   onPressed: () {},
+                    // ),
                   ],
                 ),
                 const SizedBox(height: 30),

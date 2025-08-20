@@ -1,8 +1,4 @@
-import 'package:flutter/material.dart';
-
 class AppFonts {
-  AppFonts._(); // Constructeur privé
+  AppFonts._();
   static const String montserrat = 'Montserrat';
-
-  
 }
